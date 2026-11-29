@@ -7,7 +7,8 @@
 - Production live build: 1357/1357 + 21/21 MATCH после repak info/list/unpack, побайтного сравнения и повторного LOCRES parse; missing/source_changed=0; placeholders/printf/RichText=0 ошибок.
 - Python: 234/234 PASS; новые регрессии проверяют переход со старого количества channel, новые stable/release counts и запрет неполной live verification.
 - PAK 13 648 094 bytes, SHA-256 `16afce37302e40dc7d648ec2ff9f8cf30a6096ad2d66840daf63ad4be50dcb09`. Companions и упаковка прежние; updater/установка/Steam не менялись. Игровая проверка текстов остаётся пользователю.
-- [Состав обновления и границы доказательств](docs/translation-v1.0.4.md). Hosted build и публикация проверяются отдельно после push; локальные PASS не подменяют эти этапы.
+- Hosted [46261113199](https://github.com/andreymukha/ASA-RU-Fix/actions/runs/46261113199): SUCCESS за 1m36s, 234/234 tests, 1378/1378 MATCH, 0 formatting errors, 0 Actions annotations. Штатно опубликован immutable [v1.0.4](https://github.com/andreymukha/ASA-RU-Fix/releases/tag/v1.0.4); публичные assets и SHA256SUMS проверены, повторная распаковка скачанного PAK подтвердила все 1378 значений. stable/client manifests успешно разобраны кодом updater 1.0.3; client.json побайтно прежний.
+- [Состав обновления и границы доказательств](docs/translation-v1.0.4.md). Расписания GitHub/VPS, updater и установка не изменялись; формат поставки прежний.
 
 Ниже сохранены исторические результаты со своими прежними counters; текущий набор описан в разделе выше.
 
