@@ -19,6 +19,7 @@ from tools.channel_state import (BUNDLE_NAMES, PAK_NAME, artifact_identity, back
                                  record_transient_failure)
 from tools.bootstrap import TransientNetworkError, is_transient_network_error
 from tools.cloud_report import make_live_report, run_tests
+from tools.translation_data import DESIRED_COUNTS, PINNED_DESIRED_COUNTS
 from tools.github_publish import GitHubPublisher
 from tools.manifest_probe import probe_manifest
 from tools.server_depot import EXPECTED_PAK_SHA256, EXPECTED_PAK_SIZE, PINNED_MANIFEST, file_sha256
@@ -68,8 +69,8 @@ def validate_channel(stable: dict, state: dict, repository: str) -> None:
             or type(artifact['size']) is not int or artifact['size'] <= 0
             or not re.fullmatch(r'[0-9a-f]{40}', release['commit'])
             or not release.get('published_at')
-            or stable['build'].get('shooter_desired') != 1243
-            or stable['build'].get('engine_desired') != 21):
+            or {key: stable['build'].get(key) for key in DESIRED_COUNTS}
+               not in (PINNED_DESIRED_COUNTS, DESIRED_COUNTS)):
         raise ValueError('invalid trusted stable channel metadata')
     if 'bundle' in stable:
         bundle = stable['bundle']
@@ -135,7 +136,7 @@ def update_stable(previous: dict, report: dict, published: dict | None, *,
         'server_pak_size': source['pak_size'], 'server_pak_sha256': source['pak_sha256'],
         'stock_locres': report['stock_locres'],
     }
-    stable['build'] = {'fingerprint': report['build_fingerprint'], 'shooter_desired': 1243, 'engine_desired': 21}
+    stable['build'] = {'fingerprint': report['build_fingerprint'], **DESIRED_COUNTS}
     if published and repository is not None:
         stable['bundle'] = {'version': published['version'],
                             'release': {k: published[k] for k in ('tag', 'published_at', 'commit')},
@@ -165,7 +166,7 @@ def stage_release(root: Path, repository: str, version: str, commit: str,
     release = {'tag': 'v' + version, 'commit': commit}
     manifest = {'schema': 1, 'channel': 'stable', 'version': version, 'release': release,
                 'source': report['steam'], 'build': {'fingerprint': report.get('build_fingerprint'),
-                'shooter_desired': 1243, 'engine_desired': 21},
+                **report.get('translation_counts', PINNED_DESIRED_COUNTS)},
                 'artifact': {'filename': PAK_NAME, **identities[PAK_NAME],
                              'download_url': f'https://github.com/{repository}/releases/download/v{version}/{PAK_NAME}'}}
     if legacy is not None:
@@ -189,7 +190,7 @@ def stage_local_bundle(root: Path, repository: str, stable: dict, report: dict, 
             or report.get('tests', {}).get('result') != 'PASS'
             or report.get('repak_validation') != 'PASS'
             or formatting.get('status') != 'PASS' or formatting.get('issues') != 0
-            or report.get('translation_counts') != {'shooter_desired': 1243, 'engine_desired': 21}):
+            or report.get('translation_counts') != DESIRED_COUNTS):
         raise ValueError('offline staging requires a verified cloud or live build report')
     identities = bundle_identities(report)
     if 'bundle' in stable and identities == channel_bundle_identities(stable['bundle']):
@@ -345,7 +346,7 @@ def run_update(root: Path, repository: str, publisher: GitHubPublisher, *, force
             assets.sort(key=lambda path: path.name == PAK_NAME)
             phase = 'release_publish'
             published = publisher.publish_release(version, release_commit, assets,
-                notes=f"Автоматически проверенный русский перевод. Steam manifest: {probe['manifest_id']}. Все 1264 перевода, форматирование, упаковка и тесты проверены.")
+                notes=f"Автоматически проверенный русский перевод. Steam manifest: {probe['manifest_id']}. Все {sum(DESIRED_COUNTS.values())} переводов, форматирование, упаковка и тесты проверены.")
         else:
             print('Verified bundle identities unchanged: no Release and no version increment.', flush=True)
         updated = update_stable(stable, report, published, repository=repository if bundle_mode else None)

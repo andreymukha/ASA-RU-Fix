@@ -311,7 +311,7 @@ class ReleaseRecoveryTests(unittest.TestCase):
             'final_pak': {'size': len(self.raw_pak), 'sha256': self.digest}, 'companions': self.companions,
             'tests': {'result': 'PASS'}, 'repak_validation': 'PASS',
             'placeholder_printf_richtext_validation': {'status': 'PASS', 'issues': 0},
-            'translation_counts': {'shooter_desired': 1243, 'engine_desired': 21},
+            'translation_counts': updater.DESIRED_COUNTS.copy(),
         })
         argv = ['auto_update', 'stage-bundle', '--repository', REPOSITORY,
                 '--stable-json', str(stable_json), '--report', str(report_json),

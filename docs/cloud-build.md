@@ -49,7 +49,7 @@ python build.py --profile pinned --source server-pak --server-pak PATH_TO_SERVER
 
 ## Желаемые тексты и EN-identity
 
-Единственный ShooterGame-набор — `data/shootergame_ru.json`, **1243** уникальных ключа из точного объединения прежних 1200 corrections и 43 additions. Engine-набор `data/engine_ru.json` содержит прежние **21** перевода `InputKeys`. Раздельные corrections/additions больше не являются источниками данных.
+Единственный ShooterGame-набор — `data/shootergame_ru.json`, **1357** уникальных ключей: прежние 1243 и 114 вручную проверенных дополнений от 29.11.2026. Engine-набор `data/engine_ru.json` содержит прежние **21** перевода `InputKeys`; суммарно **1378**. Раздельные corrections/additions больше не являются источниками данных.
 
 Для каждой текущей пары EN/RU выполняется классификация:
 
@@ -61,7 +61,9 @@ python build.py --profile pinned --source server-pak --server-pak PATH_TO_SERVER
 | RU совпадает с желаемым текстом | `already_correct` |
 | RU содержит другой текст | `corrections` |
 
-На закреплённых входах ShooterGame имеет **1199 corrections / 43 additions / 1 already_correct**, Engine — **16 / 1 / 4**. Поэтому исторические «1200 исправлений» и «20 Engine corrections» не описывают текущее количество заменяемых строк. Суммы желаемых ключей остаются 1243 и 21. Единственный уже правильный ShooterGame-ключ — `Content\t3027221575`; для Engine совпадают `LeftMouseButton`, `MiddleMouseButton`, `RightMouseButton` и `SpaceBar` в namespace `InputKeys`.
+На текущем manifest `909047212639962653` ShooterGame имеет **1353 corrections / 0 additions / 4 already_correct**, Engine — **16 / 0 / 5**, всего 1378. Категории зависят от stock RU; `already_correct` также проверяется после распаковки. Исторический pinned v1 oracle сохраняет прежние 1243/21, классификации 1199/43/1 и 16/1/4, исходные SHA и старые отчёты; новые тексты проверяются профилем `live`, а не объявляются побайтно прежним v1.
+
+`tools.translation_data.DESIRED_COUNTS` задаёт явные принятые totals production-набора; они не выводятся из потенциально неполного входного отчёта. Build/live report/offline staging проверяют точное совпадение. Reader channel принимает только исторические 1243/21 либо текущие 1357/21, чтобы штатно перейти со stable v1.0.3 без ручного изменения канала. Новые stable/release metadata и notes отражают проверенное текущее количество. Неизвестные counts и неполная desired verification отклоняются.
 
 Baseline `data/source_identity.json` имеет следующую структуру:
 
@@ -153,4 +155,4 @@ Updater 1.0.3 читает `stable.json` схемы 1 и проверяет тр
 
 Сборка поддерживает незашифрованный PAK V12 с None/Oodle; неизвестный формат, шифрование и повреждённые диапазоны завершаются ошибкой. ASA-файлы directory index могут содержать UTF-8 имя с точной длиной без NUL. Оно допускается только при восьмибайтовом расширении footer, проверенных SHA-1 индексов и совпадении seeded path hash с location каждой такой записи. Числовые поля footer меняются между сборками ARK и не служат allowlist; обычные FString остаются строгими. Метаданные и отдельные ресурсы ограничены 64 MiB. Декодер ooz предназначен для доверенного официального контента; upstream не рассчитан на враждебные сжатые потоки. repak пишет двухресурсный RU-патч V11, к которому добавляются проверенные IoStore companions UTOC/UCAS. Лицензии и происхождение инструментов сохранены в [THIRD_PARTY.md](../THIRD_PARTY.md).
 
-Известные английские UI-случаи `WEIGHT` и `Crafting Requirements` сохраняются как ограничения. Неподтверждённые orphan identity не добавляются, моды исключены из текущего production-перевода. Проверка серверного PAK не равна новому подтверждённому in-game тесту каждого виджета.
+`WEIGHT` остаётся известным UI-ограничением. Для `Crafting Requirements` 29.11.2026 покрыты все шесть соответствующих LOCRES-вариантов, включая ранее английский GraphLiteral; source hashes EN/RU совпадают. Фактическое отображение после обновления пользователь проверит в игре: старое runtime-ограничение нельзя объявить закрытым только по LOCRES. Неподтверждённые orphan identity не добавляются; моды исключены из базового перевода. Подробнее: [текстовое обновление](translation-v1.0.4.md).

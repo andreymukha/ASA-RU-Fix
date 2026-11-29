@@ -1,5 +1,16 @@
 # Проверки проекта
 
+## Текстовое обновление — 2026-11-29
+
+- Актуальный manifest `909047212639962653`; исходники взяты из проверенного сохранённого серверного PAK после свежего metadata-only probe.
+- 1378 desired: 1357 ShooterGame + 21 Engine; все прежние 1264 ключа сохранены, 23 согласованных значения обновлены, 114 новых EN-identities явно проверены. Существующие identities и Engine dataset неизменны.
+- Production live build: 1357/1357 + 21/21 MATCH после repak info/list/unpack, побайтного сравнения и повторного LOCRES parse; missing/source_changed=0; placeholders/printf/RichText=0 ошибок.
+- Python: 234/234 PASS; новые регрессии проверяют переход со старого количества channel, новые stable/release counts и запрет неполной live verification.
+- PAK 13 648 094 bytes, SHA-256 `16afce37302e40dc7d648ec2ff9f8cf30a6096ad2d66840daf63ad4be50dcb09`. Companions и упаковка прежние; updater/установка/Steam не менялись. Игровая проверка текстов остаётся пользователю.
+- [Состав обновления и границы доказательств](docs/translation-v1.0.4.md). Hosted build и публикация проверяются отдельно после push; локальные PASS не подменяют эти этапы.
+
+Ниже сохранены исторические результаты со своими прежними counters; текущий набор описан в разделе выше.
+
 ## Восстановление загрузки после перехода ARK на UE 5.8
 
 Проверено 15 ноября 2026 года в Steam-сборке ARK 26659174 (98.4.0). Без мода и с прежним одиночным PAK меню показывало «спина». С тем же диагностическим PAK V11 и парой UTOC/UCAS появились обе контрольные метки. Файловая трасса подтвердила открытие UTOC и чтение служебного блока UCAS. В финальной сборке были видны «Назад» и «Присоединиться к игре». Эксперимент завершился восстановлением исходной установки.
@@ -47,7 +58,7 @@
 - Fast path [37096569230](https://github.com/andreymukha/ASA-RU-Fix/actions/runs/37096569230): PASS за 33 s, 0 PAK bytes, без full bootstrap/ooz/repak/build/full tests/Release и без state commit.
 - 1243/1243 ShooterGame и 21/21 Engine desired MATCH после repak info/list/unpack и повторного LOCRES parse; placeholders/printf/RichText: 0 ошибок.
 - Локальный полный suite: 168 PASS. Standalone guard: PASS, 0 запрещённых доступов, четыре cached repak процесса.
-- PAK: 10795036 bytes; SHA-256 `914589668aa41516915a68ef233873f4aeeedf570db70a7232e36ff9e8c04f2b`.
+- PAK: 11495036 bytes; SHA-256 `914589668aa41516915a68ef233873f4aeeedf570db70a7232e36ff9e8c04f2b`.
 - Release v1.0.0 создан из доказанного cloud artifact; публичная загрузка PAK без токена и побайтное сравнение с legacy — PASS. Live PAK тот же: v1.0.1 не создан.
 - Orphan channel commit `db32838a078c7fa2e66a657cf4b9f31b32224dab`, automation success; same pair не создаёт heartbeat commit. Расписание `17,47 * * * *` включено после всех PASS.
 - Fixtures покрывают EN/RU динамику, identity guard, retries/block, force, SHA/no-release/patch increment и восстановление immutable Release transaction.

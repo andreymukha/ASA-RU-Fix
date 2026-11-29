@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from tools.locres import Entry, FString, Resource, LocresError, insert_missing, parse, serialize, load_edits
 from build import build_resource, verify_package, INTERNAL, ENGINE_INTERNAL
+from tools.translation_data import DESIRED_COUNTS
 
 
 def resource(keys, namespace='Content'):
@@ -129,7 +130,7 @@ class LocalizationBuildTests(unittest.TestCase):
                          'Content\t4053904995': 'Усилитель скорости компаньона',
                          'GraphLiteral\t397870435': 'Показать эффекты',
                          'GraphLiteral\t2415568346': 'Точка назначения телепорта'})
-        self.assertEqual(len(edits), 1243)
+        self.assertEqual(len(edits), DESIRED_COUNTS['shooter_desired'])
         self.assertEqual({key: edits[key] for key in expected}, expected)
         self.assertNotIn('GraphLiteral\t63761803', edits)
         self.assertFalse(any('RU FIX TEST' in value for value in edits.values()))

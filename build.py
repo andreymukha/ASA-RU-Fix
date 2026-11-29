@@ -13,7 +13,7 @@ from pathlib import Path
 
 from tools.locres import LocresError, load_edits, parse, serialize, insert_missing
 from tools.corrections import validate_corrections, verify_applied
-from tools.translation_data import classify_desired, load_source_identity
+from tools.translation_data import DESIRED_COUNTS, PINNED_DESIRED_COUNTS, classify_desired, load_source_identity
 from tools.iostore_companions import write_companions
 from tools.steam import find_game
 from tools.pakv12 import PakReader
@@ -268,7 +268,7 @@ def main() -> int:
         'shooter_desired': reports['ShooterGame']['desired_verification']['expected'],
         'engine_desired': reports['Engine']['desired_verification']['expected'],
     }
-    if counts != {'shooter_desired': 1243, 'engine_desired': 21}:
+    if counts != (PINNED_DESIRED_COUNTS if args.profile == 'pinned' else DESIRED_COUNTS):
         raise RuntimeError(f'unexpected production translation counts: {counts}')
     if args.profile == 'pinned':
         for resource, expected in (('ShooterGame', (1199, 43, 1)), ('Engine', (16, 1, 4))):

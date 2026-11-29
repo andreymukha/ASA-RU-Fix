@@ -25,6 +25,7 @@ def full_report(changed=False, companion_changed=False):
     return {'steam': {'app_id': '2430930', 'depot_id': '2430931', 'manifest_id': '1', 'checked_at': 'now'},
             'source': {'pak_size': 123, 'pak_sha256': 'd' * 64}, 'stock_locres': {},
             'build_fingerprint': FP, 'pak_changed': changed,
+            'translation_counts': updater.DESIRED_COUNTS.copy(),
             'final_pak': {'size': 12, 'sha256': 'e' * 64 if changed else SHA},
             'companions': {'ASA_RU_Fix_P.utoc': {'size': 100, 'sha256': ('9' if companion_changed else '1') * 64},
                            'ASA_RU_Fix_P.ucas': {'size': 5, 'sha256': '2' * 64}}}

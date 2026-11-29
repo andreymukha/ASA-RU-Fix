@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.bootstrap import DEPOTDOWNLOADER_VERSION
+from tools.translation_data import DESIRED_COUNTS
 from tools.channel_state import COMPANION_NAMES, bundle_identities
 from tools.server_depot import APP_ID, DEPOT_ID, EXPECTED_PAK_SHA256, EXPECTED_PAK_SIZE, PINNED_MANIFEST, PINNED_STOCK
 
@@ -100,7 +101,7 @@ def make_report(build: dict, tests: dict, *, commit: str, timestamp: str | None 
 
 def make_live_report(build: dict, tests: dict, probe: dict, *, fingerprint: str,
                      commit: str, run_id: str, previous_sha: str | None) -> dict:
-    if build.get('profile') != 'live' or build.get('counts') != {'shooter_desired': 1243, 'engine_desired': 21}:
+    if build.get('profile') != 'live' or build.get('counts') != DESIRED_COUNTS:
         raise RuntimeError('live build profile or desired counts mismatch')
     source = build['source']
     if (source.get('kind') != 'steam-dedicated-server' or source.get('manifest') != probe['manifest_id']
@@ -115,7 +116,7 @@ def make_live_report(build: dict, tests: dict, probe: dict, *, fingerprint: str,
     if (set(build['stock_input_validation']) != set(PINNED_STOCK)
             or any(item.get('status') != 'PASS' for item in build['stock_input_validation'].values())):
         raise RuntimeError('live stock resource set mismatch')
-    for name, total in (('ShooterGame', 1243), ('Engine', 21)):
+    for name, total in (('ShooterGame', DESIRED_COUNTS['shooter_desired']), ('Engine', DESIRED_COUNTS['engine_desired'])):
         item = build['resources'][name]
         counts = item['classification']
         if (sum(counts[k] for k in ('corrections', 'additions', 'already_correct')) != total
