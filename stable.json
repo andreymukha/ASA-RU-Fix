@@ -46,11 +46,11 @@
   },
   "schema": 1,
   "source": {
-    "checked_at": "2026-12-16T19:52:42Z",
+    "checked_at": "2026-12-19T00:22:27Z",
     "depot_id": "2430931",
-    "manifest_id": "8291628325801383061",
-    "server_pak_sha256": "c2da3ed5b59911b911364126f27efb9bb6d37244f950ec8e509328a2b79bbf04",
-    "server_pak_size": 1497289832,
+    "manifest_id": "2192019852126999052",
+    "server_pak_sha256": "4705eb8859afd72c176c8de4f767c3a1fad9f2e6d9efaac7558734be11122704",
+    "server_pak_size": 1497289836,
     "steam_app_id": "2430930",
     "stock_locres": {
       "Engine EN": {
