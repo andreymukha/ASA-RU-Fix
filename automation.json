@@ -33,5 +33,15 @@
     "tag": "v1.0.5",
     "version": "1.0.5"
   },
-  "schema": 1
+  "schema": 1,
+  "transient_failure": {
+    "at": "2026-12-19T00:53:22.833273Z",
+    "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
+    "failure_count": 1,
+    "manifest_id": null,
+    "next_retry_at": "2026-12-19T01:23:22.833273Z",
+    "reason": "BOOTSTRAP TRANSIENT NETWORK ERROR: <urlopen error _ssl.c:993: The handshake operation timed out>\n",
+    "run_id": "50421198861",
+    "status": "backoff"
+  }
 }
