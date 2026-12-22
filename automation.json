@@ -1,24 +1,24 @@
 {
   "last_attempt": {
-    "at": "2026-12-19T00:23:50.592534Z",
+    "at": "2026-12-22T21:24:02.787276Z",
     "attempt_count": 1,
     "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
     "failure_count": 0,
-    "manifest_id": "2192019852126999052",
-    "run_id": "50417480218",
+    "manifest_id": "7840721224742690763",
+    "run_id": "51173160352",
     "status": "success"
   },
   "last_successful": {
-    "at": "2026-12-19T00:23:50.592534Z",
+    "at": "2026-12-22T21:24:02.787276Z",
     "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
-    "manifest_id": "2192019852126999052",
-    "run_id": "50417480218"
+    "manifest_id": "7840721224742690763",
+    "run_id": "51173160352"
   },
   "latest_release": {
     "artifacts": {
       "ASA_RU_Fix_P.pak": {
-        "sha256": "8128d10b99c6a9ee41600e0ac7e0e9e0d797d3d9cd079d583dec3b0af32f7372",
-        "size": 14046711
+        "sha256": "2dcc3272940256aee0895165e591aa0d2da5d75a9007cde39363198d3f1e88c2",
+        "size": 14069662
       },
       "ASA_RU_Fix_P.ucas": {
         "sha256": "81cf60aca4403cb235e1f34e43c2cb7b4a0d8f3540d2c27b43d30f7286c43425",
@@ -29,160 +29,9 @@
         "size": 202
       }
     },
-    "sha256": "8128d10b99c6a9ee41600e0ac7e0e9e0d797d3d9cd079d583dec3b0af32f7372",
-    "tag": "v1.0.5",
-    "version": "1.0.5"
-  },
-  "pending_release": {
-    "commit": "a8a6b4bfbdd5d7cb131ff9215fa6cbb756167cb1",
-    "kind": "bundle",
-    "legacy": {
-      "artifact": {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.1/ASA_RU_Fix_P.pak",
-        "filename": "ASA_RU_Fix_P.pak",
-        "sha256": "97849b22c2baf0c83eb6c861eeebd1fba858d044cb96c5950c8440ff9ce53b1d",
-        "size": 13634441
-      },
-      "release": {
-        "commit": "c882c47a01dd2354d5b0cbcc212e84717c9250a0",
-        "published_at": "2026-11-14T14:38:54Z",
-        "tag": "v1.0.1"
-      },
-      "version": "1.0.1"
-    },
-    "report": {
-      "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
-      "bundle_changed": true,
-      "companions": {
-        "ASA_RU_Fix_P.ucas": {
-          "sha256": "81cf60aca4403cb235e1f34e43c2cb7b4a0d8f3540d2c27b43d30f7286c43425",
-          "size": 64
-        },
-        "ASA_RU_Fix_P.utoc": {
-          "sha256": "4cf47c360360ed970df26b1db1c83072f3035a33f4b98e6cbb6d3d09d195c353",
-          "size": 202
-        }
-      },
-      "decision": {
-        "action": "build",
-        "reason": "new or retryable input pair"
-      },
-      "downloaded_bytes": 1159362928,
-      "dynamic_classification": {
-        "Engine": {
-          "additions": 0,
-          "already_correct": 5,
-          "corrections": 16,
-          "desired": 21,
-          "missing": 0,
-          "source_changed": 0
-        },
-        "ShooterGame": {
-          "additions": 0,
-          "already_correct": 6,
-          "corrections": 1351,
-          "desired": 1357,
-          "missing": 0,
-          "source_changed": 0
-        }
-      },
-      "final_pak": {
-        "path": "ASA_RU_Fix_P.pak",
-        "sha256": "2dcc3272940256aee0895165e591aa0d2da5d75a9007cde39363198d3f1e88c2",
-        "size": 14069662
-      },
-      "full_bootstrap": true,
-      "git_commit": "a8a6b4bfbdd5d7cb131ff9215fa6cbb756167cb1",
-      "heavy_build": true,
-      "pak_changed": true,
-      "placeholder_printf_richtext_validation": {
-        "entries_checked": 1378,
-        "issues": 0,
-        "placeholder_strings": 245,
-        "richtext_strings": 28,
-        "source_markup_fragments": 1,
-        "status": "PASS"
-      },
-      "previous_stable_pak_sha256": "8128d10b99c6a9ee41600e0ac7e0e9e0d797d3d9cd079d583dec3b0af32f7372",
-      "recovering_publication": false,
-      "release_created": true,
-      "release_tag": "v1.0.6",
-      "repak_validation": "PASS",
-      "run_id": "51173160352",
-      "schema": 1,
-      "source": {
-        "app_id": "2430930",
-        "depot_id": "2430931",
-        "downloaded_bytes": 1159362928,
-        "kind": "steam-dedicated-server",
-        "manifest": "7840721224742690763",
-        "pak_sha256": "a85673a360175f98c07920f9b3fa7b6d7eb8427a02bb6c36bf27504137862903",
-        "pak_size": 1497289852
-      },
-      "steam": {
-        "app_id": "2430930",
-        "branch": "public",
-        "checked_at": "2026-12-22T21:22:29Z",
-        "depot_id": "2430931",
-        "depotdownloader_version": "3.4.0+c553ef4d60c00a4f5fd16c9fe017f569001589ff",
-        "downloaded_bytes": 0,
-        "manifest_id": "7840721224742690763",
-        "metadata_bytes_on_disk": 664131
-      },
-      "stock_locres": {
-        "Engine EN": {
-          "entries": 66406,
-          "sha256": "88a8a93a9ccc70ae63612b90f4c779c214ee481198c9e3a45f69ac1fae73b1ef",
-          "size": 5411360,
-          "status": "PASS",
-          "version": 3
-        },
-        "Engine RU": {
-          "entries": 66406,
-          "sha256": "225390fe267ca285ecfe353eae3a3afe3a6413e8300d6e50ecbc95f5840a2e04",
-          "size": 8257266,
-          "status": "PASS",
-          "version": 3
-        },
-        "ShooterGame EN": {
-          "entries": 43393,
-          "sha256": "fb4961323107011fb33833a196014f1619d88e5afdc3c39cd5c303663f368a66",
-          "size": 3990735,
-          "status": "PASS",
-          "version": 3
-        },
-        "ShooterGame RU": {
-          "entries": 43393,
-          "sha256": "ebc889c640a3b57ca5617d7656e6e831be015d990312cf26f2a4652e793f0783",
-          "size": 5822707,
-          "status": "PASS",
-          "version": 3
-        }
-      },
-      "tests": {
-        "count": 234,
-        "errors": 0,
-        "failures": 0,
-        "result": "PASS"
-      },
-      "timestamp_utc": "2026-12-22T21:23:48.453918Z",
-      "translation_counts": {
-        "engine_desired": 21,
-        "shooter_desired": 1357
-      },
-      "version": "1.0.6"
-    },
+    "sha256": "2dcc3272940256aee0895165e591aa0d2da5d75a9007cde39363198d3f1e88c2",
+    "tag": "v1.0.6",
     "version": "1.0.6"
   },
-  "schema": 1,
-  "transient_failure": {
-    "at": "2026-12-19T00:53:22.833273Z",
-    "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
-    "failure_count": 1,
-    "manifest_id": null,
-    "next_retry_at": "2026-12-19T01:23:22.833273Z",
-    "reason": "BOOTSTRAP TRANSIENT NETWORK ERROR: <urlopen error _ssl.c:993: The handshake operation timed out>\n",
-    "run_id": "50421198861",
-    "status": "backoff"
-  }
+  "schema": 1
 }
