@@ -33,5 +33,15 @@
     "tag": "v1.0.6",
     "version": "1.0.6"
   },
-  "schema": 1
+  "schema": 1,
+  "transient_failure": {
+    "at": "2026-12-23T01:22:43.878021Z",
+    "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
+    "failure_count": 1,
+    "manifest_id": null,
+    "next_retry_at": "2026-12-23T01:52:43.878021Z",
+    "reason": "BOOTSTRAP TRANSIENT NETWORK ERROR: HTTP Error 504: Gateway Time-out\n",
+    "run_id": "51217642040",
+    "status": "backoff"
+  }
 }
