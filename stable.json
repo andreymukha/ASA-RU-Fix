@@ -13,19 +13,19 @@
   "bundle": {
     "artifacts": [
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.6/ASA_RU_Fix_P.pak",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.7/ASA_RU_Fix_P.pak",
         "filename": "ASA_RU_Fix_P.pak",
-        "sha256": "2dcc3272940256aee0895165e591aa0d2da5d75a9007cde39363198d3f1e88c2",
-        "size": 14069662
+        "sha256": "4d50427dba5ac9bc444f79a08e5761fbd1f10e3167001d8c8da0fd0d01155f9d",
+        "size": 14080535
       },
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.6/ASA_RU_Fix_P.utoc",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.7/ASA_RU_Fix_P.utoc",
         "filename": "ASA_RU_Fix_P.utoc",
         "sha256": "4cf47c360360ed970df26b1db1c83072f3035a33f4b98e6cbb6d3d09d195c353",
         "size": 202
       },
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.6/ASA_RU_Fix_P.ucas",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.7/ASA_RU_Fix_P.ucas",
         "filename": "ASA_RU_Fix_P.ucas",
         "sha256": "81cf60aca4403cb235e1f34e43c2cb7b4a0d8f3540d2c27b43d30f7286c43425",
         "size": 64
@@ -33,10 +33,10 @@
     ],
     "release": {
       "commit": "a8a6b4bfbdd5d7cb131ff9215fa6cbb756167cb1",
-      "published_at": "2026-12-22T21:24:02Z",
-      "tag": "v1.0.6"
+      "published_at": "2026-12-24T05:53:56Z",
+      "tag": "v1.0.7"
     },
-    "version": "1.0.6"
+    "version": "1.0.7"
   },
   "channel": "stable",
   "release": {
@@ -46,11 +46,11 @@
   },
   "schema": 1,
   "source": {
-    "checked_at": "2026-12-23T06:07:33Z",
+    "checked_at": "2026-12-24T05:52:35Z",
     "depot_id": "2430931",
-    "manifest_id": "6388182353957889213",
-    "server_pak_sha256": "a85673a360175f98c07920f9b3fa7b6d7eb8427a02bb6c36bf27504137862903",
-    "server_pak_size": 1497289852,
+    "manifest_id": "5486247206577626702",
+    "server_pak_sha256": "85fd640d6cde4a7a8685eea04af67208b927716b9dd234155fcc773d382c482b",
+    "server_pak_size": 1497289860,
     "steam_app_id": "2430930",
     "stock_locres": {
       "Engine EN": {
@@ -76,8 +76,8 @@
       },
       "ShooterGame RU": {
         "entries": 43393,
-        "sha256": "ebc889c640a3b57ca5617d7656e6e831be015d990312cf26f2a4652e793f0783",
-        "size": 5822707,
+        "sha256": "8f224b9d21dc61f0426d507a0f8a2e4b4acd67d0b457d6a12f92cd419bf0b238",
+        "size": 5833580,
         "status": "PASS",
         "version": 3
       }
