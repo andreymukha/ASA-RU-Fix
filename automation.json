@@ -1,18 +1,18 @@
 {
   "last_attempt": {
-    "at": "2026-12-24T05:53:56.954888Z",
+    "at": "2026-12-31T22:23:38.944734Z",
     "attempt_count": 1,
     "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
     "failure_count": 0,
-    "manifest_id": "5486247206577626702",
-    "run_id": "51521391188",
+    "manifest_id": "594542011143989991",
+    "run_id": "53047786160",
     "status": "success"
   },
   "last_successful": {
-    "at": "2026-12-24T05:53:56.954888Z",
+    "at": "2026-12-31T22:23:38.944734Z",
     "build_fingerprint": "ead1a5373d3ab6b6278e79a2220276ac2d1416aaf8cc1286c90be505ffbe4479",
-    "manifest_id": "5486247206577626702",
-    "run_id": "51521391188"
+    "manifest_id": "594542011143989991",
+    "run_id": "53047786160"
   },
   "latest_release": {
     "artifacts": {

@@ -46,9 +46,9 @@
   },
   "schema": 1,
   "source": {
-    "checked_at": "2026-12-24T05:52:35Z",
+    "checked_at": "2026-12-31T22:22:28Z",
     "depot_id": "2430931",
-    "manifest_id": "5486247206577626702",
+    "manifest_id": "594542011143989991",
     "server_pak_sha256": "85fd640d6cde4a7a8685eea04af67208b927716b9dd234155fcc773d382c482b",
     "server_pak_size": 1497289860,
     "steam_app_id": "2430930",
