@@ -41,6 +41,9 @@ def format_syntax(value: str) -> tuple[set[str], list[str]]:
     remainder = re.sub(r'\{[^{}\r\n]*\}', '', text)
     if '{' in remainder or '}' in remainder:
         errors.append('unbalanced braces')
+    if re.search(r'\}\s+\|\s*(?:plural|ordinal|gender|hpp)\(', text) or re.search(
+            r'\}\|\s+(?:plural|ordinal|gender|hpp)\(', text):
+        errors.append('whitespace detaches argument modifier')
     if re.search(r'\}\|(?:plural|ordinal|gender|hpp)\b(?!\()', text):
         errors.append('modifier requires opening parenthesis')
     for match in re.finditer(r'\}\|(plural|ordinal|gender|hpp)\(', text):
@@ -126,6 +129,10 @@ def placeholders(value: str) -> Counter:
     return tokens
 
 
+def printf_sequence(value: str) -> list[str]:
+    return [token for token in printf_tokens(value) if not re.match(r'%\d+\$', token)]
+
+
 def richtext(value: str) -> tuple[Counter, list[str]]:
     signature, errors, stack = Counter(), [], []
     for match in TAGS.finditer(value):
@@ -189,8 +196,7 @@ def validate_corrections(corrections: dict[str, str], en: dict[str, str], ru: di
         if set(target_syntax) - set(source_syntax):
             issue('invalid_format', repr(target_syntax))
         # Sequential printf values cannot be reordered like named FText values.
-        sequence = lambda text: [token for token in printf_tokens(text) if not re.match(r'%\d+\$', token)]
-        if sequence(en[key]) != sequence(value):
+        if printf_sequence(en[key]) != printf_sequence(value):
             issue('printf_order', 'sequential argument types/order changed')
         if protected_attributes(en[key]) != protected_attributes(value):
             issue('attribute_value_mismatch', 'RichText attribute values changed')

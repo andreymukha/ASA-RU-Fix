@@ -10,7 +10,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tools.corrections import ARGUMENT_NAME_KEYS, format_syntax, placeholders, richtext, protected_attributes
+from tools.corrections import ARGUMENT_NAME_KEYS, format_syntax, placeholders, printf_sequence, richtext, protected_attributes
 
 
 def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) -> dict:
@@ -36,6 +36,8 @@ def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) ->
                 flags.append('argument_name')
             if tokens != placeholders(target):
                 flags.append('arguments')
+            if printf_sequence(source) != printf_sequence(target):
+                flags.append('printf_order')
             if set(format_syntax(target)[1]) - set(format_syntax(source)[1]):
                 flags.append('format_syntax')
             if richtext(source)[0] != richtext(target)[0] or richtext(source)[1] != richtext(target)[1]:

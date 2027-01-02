@@ -21,6 +21,7 @@ class FormatSyntaxTests(unittest.TestCase):
 
     def test_real_broken_plural_and_braces_are_rejected(self):
         pairs = [('{N}', '{ N}'), ('{N}', '{N'),
+                 ('{N}|plural(one=x,other=y)', '{N} | plural(one=x,other=y)'),
                  ('{N}|plural(one=x,other=y)', '{N}|plural((one=x,other=y)'),
                  ('{N}|plural(one=x,other=y)', '{N}|plural(one=x,one=y)')]
         for source, target in pairs:
