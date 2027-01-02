@@ -17,7 +17,8 @@ NEW_COUNTS = {'shooter_desired': 1399, 'engine_desired': 21}
 class TranslationCountTests(unittest.TestCase):
     def test_channel_accepts_previous_and_current_reviewed_counts_only(self):
         with patch.object(updater, 'DESIRED_COUNTS', NEW_COUNTS, create=True):
-            for counts in ({'shooter_desired': 1243, 'engine_desired': 21}, NEW_COUNTS):
+            for counts in ({'shooter_desired': 1243, 'engine_desired': 21},
+                           {'shooter_desired': 1357, 'engine_desired': 21}, NEW_COUNTS):
                 value = stable()
                 value['build'].update(counts)
                 try:
@@ -27,6 +28,14 @@ class TranslationCountTests(unittest.TestCase):
             value['build']['shooter_desired'] -= 1
             with self.assertRaises(ValueError):
                 updater.validate_channel(value, {'schema': 1}, REPO)
+
+    def test_live_counts_match_reviewed_datasets(self):
+        data = Path(__file__).resolve().parents[1] / 'data'
+        counts = {'shooter_desired': 1396, 'engine_desired': 21}
+        self.assertEqual(updater.DESIRED_COUNTS, counts)
+        for name, key in (('shootergame', 'shooter_desired'), ('engine', 'engine_desired')):
+            desired = json.loads((data / f'{name}_ru.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(desired), counts[key])
 
     def test_success_writes_current_reviewed_counts(self):
         with patch.object(updater, 'DESIRED_COUNTS', NEW_COUNTS, create=True):

@@ -20,7 +20,8 @@ HASH_FIELDS = ('namespace_hash', 'key_hash', 'source_hash')
 RESOURCE_FILES = {'ShooterGame': 'shootergame_ru.json', 'Engine': 'engine_ru.json'}
 # Explicit reviewed totals, independent of report input or a partial data file.
 PINNED_DESIRED_COUNTS = {'shooter_desired': 1243, 'engine_desired': 21}
-DESIRED_COUNTS = {'shooter_desired': 1357, 'engine_desired': 21}
+PREVIOUS_DESIRED_COUNTS = {'shooter_desired': 1357, 'engine_desired': 21}
+DESIRED_COUNTS = {'shooter_desired': 1396, 'engine_desired': 21}
 
 
 class TranslationDataError(LocresError):
