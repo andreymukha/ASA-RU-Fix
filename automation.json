@@ -1,18 +1,18 @@
 {
   "last_attempt": {
-    "at": "2027-01-02T06:02:53.159924Z",
+    "at": "2027-01-02T06:04:52.330438Z",
     "attempt_count": 1,
-    "build_fingerprint": "0518b9166240325c7587d87cac62554a912401097b02d8e1b07932e12961c952",
+    "build_fingerprint": "6581e7b33731faae6c2fbd30e9b448fe17607c9a0ca9c6553842895f6fa98bed",
     "failure_count": 0,
     "manifest_id": "594542011143989991",
-    "run_id": "53257403546",
+    "run_id": "53257528825",
     "status": "success"
   },
   "last_successful": {
-    "at": "2027-01-02T06:02:53.159924Z",
-    "build_fingerprint": "0518b9166240325c7587d87cac62554a912401097b02d8e1b07932e12961c952",
+    "at": "2027-01-02T06:04:52.330438Z",
+    "build_fingerprint": "6581e7b33731faae6c2fbd30e9b448fe17607c9a0ca9c6553842895f6fa98bed",
     "manifest_id": "594542011143989991",
-    "run_id": "53257403546"
+    "run_id": "53257528825"
   },
   "latest_release": {
     "artifacts": {

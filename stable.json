@@ -7,7 +7,7 @@
   },
   "build": {
     "engine_desired": 33,
-    "fingerprint": "0518b9166240325c7587d87cac62554a912401097b02d8e1b07932e12961c952",
+    "fingerprint": "6581e7b33731faae6c2fbd30e9b448fe17607c9a0ca9c6553842895f6fa98bed",
     "shooter_desired": 1483
   },
   "bundle": {
@@ -46,7 +46,7 @@
   },
   "schema": 1,
   "source": {
-    "checked_at": "2027-01-02T06:01:18Z",
+    "checked_at": "2027-01-02T06:03:29Z",
     "depot_id": "2430931",
     "manifest_id": "594542011143989991",
     "server_pak_sha256": "85fd640d6cde4a7a8685eea04af67208b927716b9dd234155fcc773d382c482b",
