@@ -21,7 +21,8 @@ RESOURCE_FILES = {'ShooterGame': 'shootergame_ru.json', 'Engine': 'engine_ru.jso
 # Explicit reviewed totals, independent of report input or a partial data file.
 PINNED_DESIRED_COUNTS = {'shooter_desired': 1243, 'engine_desired': 21}
 PREVIOUS_DESIRED_COUNTS = {'shooter_desired': 1357, 'engine_desired': 21}
-DESIRED_COUNTS = {'shooter_desired': 1396, 'engine_desired': 21}
+PREVIOUS_FORMAT_COUNTS = {'shooter_desired': 1396, 'engine_desired': 21}
+DESIRED_COUNTS = {'shooter_desired': 1483, 'engine_desired': 33}
 
 
 class TranslationDataError(LocresError):

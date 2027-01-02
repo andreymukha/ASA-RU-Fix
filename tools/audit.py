@@ -10,6 +10,74 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from tools.corrections import format_syntax, placeholders, richtext, protected_attributes
+
+
+def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) -> dict:
+    """Diagnostic audit of every identity, independent of desired-only guards.
+
+    Findings are candidates, never automatic repairs or publication exceptions.
+    Full source strings stay in the local diagnostic artifact, not release notes.
+    """
+    def indexed(resource):
+        return {e.namespace.value + '\t' + e.key.value: e for e in resource.entries}
+    en, ru, final = [resource.as_dict() for resource in (en_resource, ru_resource, final_resource)]
+    identities = [indexed(resource) for resource in (en_resource, ru_resource, final_resource)]
+    findings, dynamic, controls, unchanged, squares = [], 0, 0, 0, 0
+    counts = Counter()
+    for key in sorted(en.keys() | ru.keys() | final.keys()):
+        source, stock, value = en.get(key, ''), ru.get(key, ''), final.get(key, '')
+        tokens = placeholders(source)
+        dynamic += bool(tokens or re.search(r'\[[A-Za-z][A-Za-z0-9_]+\]', source))
+        versions = []
+        for label, target in (('stock', stock), ('final', value)):
+            flags = []
+            if tokens != placeholders(target):
+                flags.append('arguments')
+            if set(format_syntax(target)[1]) - set(format_syntax(source)[1]):
+                flags.append('format_syntax')
+            if richtext(source)[0] != richtext(target)[0] or richtext(source)[1] != richtext(target)[1]:
+                flags.append('markup')
+            if protected_attributes(source) != protected_attributes(target):
+                flags.append('attribute_values')
+            if key.startswith('DT_ShipSkills\t'):
+                square = lambda text: set(re.findall(r'\[([^\[\]\r\n]+)\]', text))
+                if square(source) != square(target):
+                    flags.append('ship_parameters')
+            versions.append(flags)
+        control_diff = re.findall(r'[\r\n\t]', source) != re.findall(r'[\r\n\t]', value)
+        # Outside the reviewed ship table, brackets can be literal labels such
+        # as [Stone], editor key bindings, or custom game substitutions.
+        square_diff = re.findall(r'\[[^\[\]\r\n]+\]', source) != re.findall(r'\[[^\[\]\r\n]+\]', value)
+        squares += square_diff
+        controls += control_diff
+        source_errors = format_syntax(source)[1]
+        entry = identities[0].get(key)
+        hashes = lambda e: [e.namespace_hash, e.key_hash, e.source_hash] if e else None
+        same_identity = all(hashes(index.get(key)) == hashes(entry) for index in identities)
+        if not same_identity:
+            versions[1].append('identity')
+        if versions[0] or versions[1] or source_errors or control_diff or square_diff:
+            category = 'F'
+            decision = 'Investigate call site; static difference alone is not proof of a defect'
+            if versions[0] and not versions[1] and key in desired:
+                category, decision = 'A', 'Reviewed localization repair applied'
+            elif source_errors and re.search(r'\}\|(?:plural|ordinal|gender|hpp)\(', source):
+                category, decision = 'C', 'Source syntax or literal notation; call site not established'
+            elif not versions[1] and not control_diff and not source_errors:
+                category, decision = 'E', 'No remaining formatting difference'
+            findings.append({'key': key, 'en': source, 'ru': stock, 'final': value,
+                             'category': category, 'decision': decision, 'same_identity': same_identity,
+                             'source_identity': hashes(entry), 'stock_flags': versions[0],
+                             'final_flags': versions[1], 'source_syntax': source_errors,
+                             'control_difference': control_diff, 'square_notation_difference': square_diff})
+            counts.update(versions[1])
+        else:
+            unchanged += 1
+    return {'checked': len(en.keys() | ru.keys() | final.keys()), 'dynamic': dynamic,
+            'control_differences': controls, 'square_notation_differences': squares, 'unflagged': unchanged,
+            'finding_count': len(findings), 'remaining_flags': dict(counts), 'findings': findings}
+
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = (
     'technical_likely', 'untranslated', 'missing_ru', 'missing_en', 'latin_in_ru',

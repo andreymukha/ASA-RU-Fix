@@ -132,6 +132,7 @@ def make_live_report(build: dict, tests: dict, probe: dict, *, fingerprint: str,
         'placeholder_printf_richtext_validation': build['translation_validation'], 'tests': tests,
         'repak_validation': build['package']['list_info_unpack'],
         'final_pak': {'path': 'ASA_RU_Fix_P.pak', 'size': build['pak_size'], 'sha256': build['pak_sha256']},
+        'formatting_audit': {name: item.get('formatting_audit', {}) for name, item in build['resources'].items()},
         'previous_stable_pak_sha256': previous_sha, 'pak_changed': build['pak_sha256'] != previous_sha,
         'release_created': False,
     }

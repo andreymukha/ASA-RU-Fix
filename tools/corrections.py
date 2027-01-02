@@ -13,12 +13,83 @@ from tools.locres import LocresError, load_edits
 ROOT = Path(__file__).resolve().parents[1]
 BRACES = re.compile(r'(?<!\{)\{([^{}\r\n]+)\}(?!\})')
 PRINTF = re.compile(
-    r"%(?:\([^)]+\)|\d+\$)?[-+#0 'I]*(?:\d+|\*)?"
-    r'(?:\.(?:\d+|\*))?(?:hh|h|ll|l|L|z|j|t)?[diuoxXfFeEgGaAcsp]'
+    r"%(?:\([^)]+\)|\d+\$)?[-+#0 'I]*(?:\d+|\*(?:\d+\$)?)?"
+    r'(?:\.(?:\d+|\*(?:\d+\$)?))?(?:hh|h|ll|l|L|z|j|t)?[diuoxXfFeEgGaAcsp]'
 )
 TAGS = re.compile(r'(?<!<)<\s*(?:(/)?([A-Za-z][\w:.-]*)\b([^<>]*?)|(/))\s*>(?!>)')
 ATTRIBUTES = re.compile(r'([A-Za-z_:][\w:.-]*)\s*=')
 VOID_TAGS = frozenset({'br', 'img', 'hr', 'wbr', 'input'})
+
+
+def format_syntax(value: str) -> tuple[set[str], list[str]]:
+    """Scan FText arguments and nested modifiers, respecting backtick escapes.
+
+    This validates static patterns only. It cannot verify values passed by a widget.
+    Modifier branch vocabularies may differ between cultures.
+    """
+    args, errors = set(), []
+    text = re.sub(r'`[{}|`]', ' ', value)
+    # Legacy doubled braces are ambiguous without the formatting call site.
+    text = re.sub(r'\{\{[^{}]*\}\}', '', text)
+    for match in re.finditer(r'\{([^{}\r\n]*)\}', text):
+        name = match.group(1)
+        args.add(name)
+        if name != name.strip():
+            errors.append('argument has boundary whitespace')
+    remainder = re.sub(r'\{[^{}\r\n]*\}', '', text)
+    if '{' in remainder or '}' in remainder:
+        errors.append('unbalanced braces')
+    if re.search(r'\}\|(?:plural|ordinal|gender|hpp)\b(?!\()', text):
+        errors.append('modifier requires opening parenthesis')
+    for match in re.finditer(r'\}\|(plural|ordinal|gender|hpp)\(', text):
+        start = match.end()
+        depth, quoted, escaped = 1, False, False
+        for end in range(start, len(text)):
+            char = text[end]
+            if escaped:
+                escaped = False
+                continue
+            if char == '\\':
+                escaped = True
+            elif char == '"':
+                quoted = not quoted
+            elif not quoted:
+                depth += (char == '(') - (char == ')')
+                if depth == 0:
+                    break
+        else:
+            errors.append('unclosed argument modifier')
+            continue
+        body = text[start:end]
+        if match.group(1) in ('plural', 'ordinal'):
+            # Branch commas inside nested expressions or quoted values are legal.
+            branches, begin, nesting, quote = [], 0, 0, False
+            for i, char in enumerate(body):
+                if char == '"' and (i == 0 or body[i - 1] != '\\'):
+                    quote = not quote
+                elif not quote:
+                    nesting += (char == '(') - (char == ')')
+                    if char == ',' and nesting == 0:
+                        branches.append(body[begin:i]); begin = i + 1
+            branches.append(body[begin:])
+            labels = []
+            for branch in branches:
+                label, sep, _ = branch.strip().partition('=')
+                label = label.strip()
+                if not sep or label not in {'zero', 'one', 'two', 'few', 'many', 'other'}:
+                    errors.append('invalid plural branch')
+                labels.append(label)
+            if len(set(labels)) != len(labels):
+                errors.append('duplicate plural branch')
+        elif match.group(1) == 'gender' and not body.strip():
+            errors.append('empty gender modifier')
+    return args, sorted(set(errors))
+
+
+def protected_attributes(value: str) -> Counter:
+    """Attribute values include case-sensitive asset paths, styles and colors."""
+    return Counter((m.group(1), m.group(2)) for tag in TAGS.finditer(value)
+                   for m in re.finditer(r'([\w:.-]+)\s*=\s*["\']([^"\']*)["\']', tag.group(0)))
 
 
 class CorrectionError(LocresError):
@@ -29,17 +100,27 @@ class CorrectionError(LocresError):
         ))
 
 
-def placeholders(value: str) -> Counter:
-    """Keep exact argument identities, repetition, printf positions and precision."""
-    tokens = Counter('brace:' + match.group(1).strip() for match in BRACES.finditer(value))
+def printf_tokens(value: str) -> list[str]:
+    tokens = []
     percent_text = value.replace('%%', '')
     for match in PRINTF.finditer(percent_text):
         # Percent followed by a normal word ("10% food") is not a printf
         # conversion. Compact tokens can be adjacent to the following text.
         token = match.group(0)
+        if token.startswith('% ') and re.match(r'% [A-Za-z]{2,}', percent_text[match.start():]):
+            continue
+        if token.startswith('% ') and match.start() and percent_text[match.start() - 1].isdigit():
+            continue
         if token.startswith('% ') and match.end() < len(percent_text) and percent_text[match.end()].isalpha():
             continue
-        tokens['printf:' + token] += 1
+        tokens.append(token)
+    return tokens
+
+
+def placeholders(value: str) -> Counter:
+    """Keep FText identities and exact printf positions, types and precision."""
+    tokens = Counter('brace:' + name for name in format_syntax(value)[0])
+    tokens.update('printf:' + token for token in printf_tokens(value))
     return tokens
 
 
@@ -93,6 +174,22 @@ def validate_corrections(corrections: dict[str, str], en: dict[str, str], ru: di
         placeholder_count += bool(source_tokens or proposed_tokens)
         if source_tokens != proposed_tokens:
             issue('placeholder_mismatch', f'EN={dict(source_tokens)!r}; proposed={dict(proposed_tokens)!r}')
+        # Ship skill templates use a separate game-side replacement mechanism.
+        # Brackets elsewhere also contain literal UI labels and key names.
+        if key.startswith('DT_ShipSkills\t'):
+            square = lambda text: set(re.findall(r'\[([^\[\]\r\n]+)\]', text))
+            if square(en[key]) != square(value):
+                issue('ship_parameter_mismatch', 'ship skill bracket arguments changed')
+        source_syntax = format_syntax(en[key])[1]
+        target_syntax = format_syntax(value)[1]
+        if set(target_syntax) - set(source_syntax):
+            issue('invalid_format', repr(target_syntax))
+        # Sequential printf values cannot be reordered like named FText values.
+        sequence = lambda text: [token for token in printf_tokens(text) if not re.match(r'%\d+\$', token)]
+        if sequence(en[key]) != sequence(value):
+            issue('printf_order', 'sequential argument types/order changed')
+        if protected_attributes(en[key]) != protected_attributes(value):
+            issue('attribute_value_mismatch', 'RichText attribute values changed')
         source_tags, source_errors = richtext(en[key])
         proposed_tags, markup_errors = richtext(value)
         markup_count += bool(source_tags or proposed_tags)
@@ -101,8 +198,9 @@ def validate_corrections(corrections: dict[str, str], en: dict[str, str], ru: di
         # A stock template can receive an opening tag from an argument, e.g.
         # {color} ... </>. Preserve that source boundary exactly, rather than
         # assuming each localization entry is a complete standalone widget.
-        source_fragment = bool(source_errors and BRACES.match(en[key].lstrip()) and
-                               set(source_tags) == {('close', '')} and
+        opening_fragment = bool(re.fullmatch(r'\s*<RichColor\s+[^<>]+>\s*', en[key]))
+        source_fragment = bool(source_errors and (opening_fragment or
+                               (BRACES.match(en[key].lstrip()) and set(source_tags) == {('close', '')})) and
                                source_tags == proposed_tags and source_errors == markup_errors and
                                source_tokens == proposed_tokens)
         fragment_count += source_fragment

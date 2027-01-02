@@ -28,14 +28,18 @@ class FingerprintTests(unittest.TestCase):
                 expected.update(raw)
             first = build_fingerprint(root)
             self.assertEqual(first, expected.hexdigest())
-            for name in ('README.md', 'tests/test_build.py', 'tools/audit.py',
+            for name in ('README.md', 'tests/test_build.py',
                          '.github/workflows/live_update.yml', 'work/current.pak'):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b'unrelated')
             self.assertEqual(first, build_fingerprint(root))
-            (root / 'tools/translation_data.py').write_bytes(b'changed')
-            self.assertNotEqual(first, build_fingerprint(root))
+            for name in ('tools/translation_data.py', 'tools/audit.py'):
+                path = root / name
+                original = path.read_bytes()
+                path.write_bytes(b'changed')
+                self.assertNotEqual(first, build_fingerprint(root))
+                path.write_bytes(original)
 
     def test_missing_build_input_is_an_error(self):
         with tempfile.TemporaryDirectory() as folder:

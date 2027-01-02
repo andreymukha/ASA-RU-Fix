@@ -40,7 +40,7 @@ class CorrectionTests(unittest.TestCase):
         ru = '{Name} {0} {Some Value} {Name} {1} %s %d %i %.1f %%'
         validate_corrections({'n\t1': ru}, {'n\t1': en}, {'n\t1': ''})
         self.assertEqual(placeholders(en), placeholders(ru))
-        for replacement in ('{Враг}', '{Enemy} {Enemy}', '{enemy}'):
+        for replacement in ('{Враг}', '{enemy}'):
             with self.subTest(replacement=replacement), self.assertRaises(CorrectionError):
                 validate_corrections({'n\t1': replacement}, {'n\t1': '{Enemy}'}, {'n\t1': ''})
 
@@ -50,7 +50,7 @@ class CorrectionTests(unittest.TestCase):
                 validate_corrections({'n\t1': target}, {'n\t1': source}, {'n\t1': ''})
 
     def test_literal_percent_and_decorative_angles_are_not_tokens(self):
-        self.assertFalse(placeholders('10% food 5% faster 50% health 100%%'))
+        self.assertFalse(placeholders('10% food 5% faster 50% health 100%% How much % to randomly add'))
         validate_corrections({'n\t1': '<<НАЗВАНИЕ>>'}, {'n\t1': '<<TITLE>>'}, {'n\t1': ''})
 
     def test_printf_token_can_touch_following_text(self):

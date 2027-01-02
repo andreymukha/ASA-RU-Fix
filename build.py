@@ -223,10 +223,9 @@ def main() -> int:
             (work / (dump_name + '.json')).write_text(
                 json.dumps(stock[language].as_dict(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         edits = load_edits(ROOT / 'data' / desired_file)
-        if name == 'Engine':
-            if any(not key.startswith('InputKeys\t') for key in edits):
-                raise LocresError('Engine edits must belong to InputKeys')
         built, report = build_desired_resource(stock['en'], stock['ru'], edits, identities, name)
+        from tools.audit import formatting_audit
+        report['formatting_audit'] = formatting_audit(stock['en'], stock['ru'], parse(built), edits)
         report['stock_sha256'] = stock_hashes
         resources[internal] = built
         all_edits[internal] = edits
@@ -238,6 +237,14 @@ def main() -> int:
         (work / (dump_name + '.json')).write_text(
             json.dumps(parse(built).as_dict(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(f"{name}: {report['classification']}; {report['rebuilt_keys']} keys")
+        diagnostic = report['formatting_audit']
+        print(f"Diagnostic full-resource audit: {name}, {diagnostic['checked']} entries, "
+              f"{diagnostic['finding_count']} candidates (not confirmed runtime errors)")
+
+    audit = {name: report['formatting_audit'] for name, report in reports.items()}
+    (work / 'format-audit.json').write_text(json.dumps(audit, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for report in reports.values():
+        report['formatting_audit'] = {key: value for key, value in report['formatting_audit'].items() if key != 'findings'}
 
     stage_root = work / 'pak_stage'
     # Refuse stale extra files rather than silently package an old resource.

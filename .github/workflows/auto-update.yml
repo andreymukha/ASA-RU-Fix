@@ -64,5 +64,6 @@ jobs:
             work/live-build-report.json
             work/live-process.log
             work/live-validation.log
+            work/format-audit.json
           if-no-files-found: warn
           retention-days: 3
