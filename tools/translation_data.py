@@ -24,7 +24,8 @@ PREVIOUS_DESIRED_COUNTS = {'shooter_desired': 1357, 'engine_desired': 21}
 PREVIOUS_FORMAT_COUNTS = {'shooter_desired': 1396, 'engine_desired': 21}
 PREVIOUS_AUDIT_COUNTS = {'shooter_desired': 1483, 'engine_desired': 33}
 PREVIOUS_TIMER_COUNTS = {'shooter_desired': 1484, 'engine_desired': 33}
-DESIRED_COUNTS = {'shooter_desired': 1484, 'engine_desired': 40}
+PREVIOUS_PLURAL_COUNTS = {'shooter_desired': 1484, 'engine_desired': 40}
+DESIRED_COUNTS = {'shooter_desired': 1490, 'engine_desired': 40}
 
 
 class TranslationDataError(LocresError):

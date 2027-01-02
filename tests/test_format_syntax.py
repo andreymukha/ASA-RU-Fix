@@ -7,11 +7,28 @@ from tests.test_localization_build import resource
 
 
 class FormatSyntaxTests(unittest.TestCase):
-    def test_timer_argument_name_remains_english(self):
-        key = 'GraphLiteral\t2231370651'
+    def test_carousel_timer_names_and_plural_suffix_are_invariant(self):
+        for number, source, broken in (
+            ('2231370651', 'timer', 'таймер'), ('2244415868', 'dd', 'дд'),
+            ('2562636683', 'hh', 'хх'), ('3883943389', 'mm', 'мм'),
+            ('1048004200', 'ss', 'SS'), ('1489948782', 's', 'с'),
+        ):
+            key = 'GraphLiteral\t' + number
+            with self.subTest(source=source):
+                validate_corrections({key: source}, {key: source}, {key: broken})
+                with self.assertRaises(CorrectionError):
+                    validate_corrections({key: broken}, {key: source}, {key: broken})
+
+    def test_only_carousel_separator_accepts_one_ascii_space(self):
+        key = 'GraphLiteral\t2172022818'
+        en, ru = {key: ' ' * 15}, {key: ' ru '}
+        for invalid in (' ru ', '', '  ', '\t', '\u00a0'):
+            with self.subTest(value=invalid), self.assertRaises(CorrectionError):
+                validate_corrections({key: invalid}, en, ru)
         with self.assertRaises(CorrectionError):
-            validate_corrections({key: 'таймер'}, {key: 'timer'}, {key: 'таймер'})
-        validate_corrections({key: 'timer'}, {key: 'timer'}, {key: 'таймер'})
+            validate_corrections({'n\tk': ' '}, {'n\tk': ' '}, {'n\tk': ' ru '})
+        validate_corrections({key: ' '}, en, ru)
+
     def test_nested_modifiers_escaping_and_legal_repetition(self):
         source = '`{literal`} {N}|plural(one="{Name}",other="{Name} {N}")'
         target = '`{текст`} {N}|plural(one="{Name}",few="{Name} {Name}",other="{N}")'

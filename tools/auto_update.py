@@ -19,7 +19,10 @@ from tools.channel_state import (BUNDLE_NAMES, PAK_NAME, artifact_identity, back
                                  record_transient_failure)
 from tools.bootstrap import TransientNetworkError, is_transient_network_error
 from tools.cloud_report import make_live_report, run_tests
-from tools.translation_data import DESIRED_COUNTS, PINNED_DESIRED_COUNTS, PREVIOUS_DESIRED_COUNTS, PREVIOUS_FORMAT_COUNTS, PREVIOUS_AUDIT_COUNTS, PREVIOUS_TIMER_COUNTS
+from tools.translation_data import (
+    DESIRED_COUNTS, PINNED_DESIRED_COUNTS, PREVIOUS_DESIRED_COUNTS, PREVIOUS_FORMAT_COUNTS,
+    PREVIOUS_AUDIT_COUNTS, PREVIOUS_TIMER_COUNTS, PREVIOUS_PLURAL_COUNTS,
+)
 from tools.github_publish import GitHubPublisher
 from tools.manifest_probe import probe_manifest
 from tools.server_depot import EXPECTED_PAK_SHA256, EXPECTED_PAK_SIZE, PINNED_MANIFEST, file_sha256
@@ -70,7 +73,8 @@ def validate_channel(stable: dict, state: dict, repository: str) -> None:
             or not re.fullmatch(r'[0-9a-f]{40}', release['commit'])
             or not release.get('published_at')
             or {key: stable['build'].get(key) for key in DESIRED_COUNTS}
-               not in (PINNED_DESIRED_COUNTS, PREVIOUS_DESIRED_COUNTS, PREVIOUS_FORMAT_COUNTS, PREVIOUS_AUDIT_COUNTS, PREVIOUS_TIMER_COUNTS, DESIRED_COUNTS)):
+               not in (PINNED_DESIRED_COUNTS, PREVIOUS_DESIRED_COUNTS, PREVIOUS_FORMAT_COUNTS,
+                       PREVIOUS_AUDIT_COUNTS, PREVIOUS_TIMER_COUNTS, PREVIOUS_PLURAL_COUNTS, DESIRED_COUNTS)):
         raise ValueError('invalid trusted stable channel metadata')
     if 'bundle' in stable:
         bundle = stable['bundle']

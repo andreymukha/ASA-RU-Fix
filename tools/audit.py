@@ -10,7 +10,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tools.corrections import ARGUMENT_NAME_KEYS, format_syntax, placeholders, printf_sequence, richtext, protected_attributes
+from tools.corrections import TIMER_LITERALS, format_syntax, placeholders, printf_sequence, richtext, protected_attributes
 
 
 def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) -> dict:
@@ -32,8 +32,8 @@ def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) ->
         versions = []
         for label, target in (('stock', stock), ('final', value)):
             flags = []
-            if key in ARGUMENT_NAME_KEYS and target != ARGUMENT_NAME_KEYS[key]:
-                flags.append('argument_name')
+            if key in TIMER_LITERALS and target != TIMER_LITERALS[key]:
+                flags.append('timer_literal')
             if tokens != placeholders(target):
                 flags.append('arguments')
             if printf_sequence(source) != printf_sequence(target):

@@ -19,8 +19,18 @@ PRINTF = re.compile(
 TAGS = re.compile(r'(?<!<)<\s*(?:(/)?([A-Za-z][\w:.-]*)\b([^<>]*?)|(/))\s*>(?!>)')
 ATTRIBUTES = re.compile(r'([A-Za-z_:][\w:.-]*)\s*=')
 VOID_TAGS = frozenset({'br', 'img', 'hr', 'wbr', 'input'})
-# Proven ArgumentName assignment in the CTATIMER carousel widget bytecode.
-ARGUMENT_NAME_KEYS = {'GraphLiteral\t2231370651': 'timer'}
+# CTATIMER builds the inner countdown before formatting the outer message.
+# ReplaceTimeCode joins the number and English unit with one ASCII space.
+TIMER_SEPARATOR = 'GraphLiteral\t2172022818'
+TIMER_LITERALS = {
+    'GraphLiteral\t2231370651': 'timer',
+    'GraphLiteral\t2244415868': 'dd',
+    'GraphLiteral\t2562636683': 'hh',
+    'GraphLiteral\t3883943389': 'mm',
+    'GraphLiteral\t1048004200': 'ss',
+    TIMER_SEPARATOR: ' ',
+    'GraphLiteral\t1489948782': 's',  # plural suffix
+}
 
 
 def format_syntax(value: str) -> tuple[set[str], list[str]]:
@@ -174,13 +184,13 @@ def validate_corrections(corrections: dict[str, str], en: dict[str, str], ru: di
             issue('missing_ru_key', 'key is absent from current official RU LOCRES')
         if key not in en:
             issue('missing_en_key', 'key is absent from current official EN LOCRES')
-        if not isinstance(value, str) or not value.strip():
+        if not isinstance(value, str) or (not value.strip() and key != TIMER_SEPARATOR):
             issue('invalid_value', 'replacement must be a nonempty string')
             continue
         if key not in en:
             continue
-        if key in ARGUMENT_NAME_KEYS and value != ARGUMENT_NAME_KEYS[key]:
-            issue('argument_name_translated', 'widget argument identifiers must remain invariant')
+        if key in TIMER_LITERALS and value != TIMER_LITERALS[key]:
+            issue('invalid_timer_literal', f'carousel timer requires {TIMER_LITERALS[key]!r}')
         source_tokens, proposed_tokens = placeholders(en[key]), placeholders(value)
         placeholder_count += bool(source_tokens or proposed_tokens)
         if source_tokens != proposed_tokens:
