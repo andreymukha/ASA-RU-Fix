@@ -64,7 +64,7 @@ def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) ->
                 category, decision = 'A', 'Reviewed localization repair applied'
             elif source_errors and re.search(r'\}\|(?:plural|ordinal|gender|hpp)\(', source):
                 category, decision = 'C', 'Source syntax or literal notation; call site not established'
-            elif not versions[1] and not control_diff and not source_errors:
+            elif not versions[1] and not control_diff and not source_errors and not square_diff:
                 category, decision = 'E', 'No remaining formatting difference'
             findings.append({'key': key, 'en': source, 'ru': stock, 'final': value,
                              'category': category, 'decision': decision, 'same_identity': same_identity,
@@ -74,9 +74,11 @@ def formatting_audit(en_resource, ru_resource, final_resource, desired: dict) ->
             counts.update(versions[1])
         else:
             unchanged += 1
+    contract_candidates = sum(bool(f['final_flags']) for f in findings)
     return {'checked': len(en.keys() | ru.keys() | final.keys()), 'dynamic': dynamic,
             'control_differences': controls, 'square_notation_differences': squares, 'unflagged': unchanged,
-            'finding_count': len(findings), 'remaining_flags': dict(counts), 'findings': findings}
+            'finding_count': len(findings), 'contract_candidates': contract_candidates,
+            'remaining_flags': dict(counts), 'findings': findings}
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = (
