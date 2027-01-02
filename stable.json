@@ -7,36 +7,36 @@
   },
   "build": {
     "engine_desired": 40,
-    "fingerprint": "fdb484c8ab0977067d9feb2e460fca8ad72eb5ca0a30836bb17084a77e3e79fe",
-    "shooter_desired": 1484
+    "fingerprint": "9fc0cb116b56f79f751317fee55ebb1071f75894971c0f9ccfe82f954b2437b5",
+    "shooter_desired": 1490
   },
   "bundle": {
     "artifacts": [
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.11/ASA_RU_Fix_P.pak",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.12/ASA_RU_Fix_P.pak",
         "filename": "ASA_RU_Fix_P.pak",
-        "sha256": "c132e7553a00cdef019e61173abbcf715ebe12653b904ec7d21a08fdf02d4516",
-        "size": 14078668
+        "sha256": "fffa835a684e12c3bd9e15702a61fbe253047fdae8a463090342ac038e28879b",
+        "size": 14078669
       },
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.11/ASA_RU_Fix_P.utoc",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.12/ASA_RU_Fix_P.utoc",
         "filename": "ASA_RU_Fix_P.utoc",
         "sha256": "4cf47c360360ed970df26b1db1c83072f3035a33f4b98e6cbb6d3d09d195c353",
         "size": 202
       },
       {
-        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.11/ASA_RU_Fix_P.ucas",
+        "download_url": "https://github.com/andreymukha/ASA-RU-Fix/releases/download/v1.0.12/ASA_RU_Fix_P.ucas",
         "filename": "ASA_RU_Fix_P.ucas",
         "sha256": "81cf60aca4403cb235e1f34e43c2cb7b4a0d8f3540d2c27b43d30f7286c43425",
         "size": 64
       }
     ],
     "release": {
-      "commit": "52625fd168bc82bcaf68475452d368b9e4967fb1",
-      "published_at": "2027-01-02T06:13:06Z",
-      "tag": "v1.0.11"
+      "commit": "8cf96c41b1ddc46e1dc0358c185f397d510fd096",
+      "published_at": "2027-01-02T07:22:59Z",
+      "tag": "v1.0.12"
     },
-    "version": "1.0.11"
+    "version": "1.0.12"
   },
   "channel": "stable",
   "release": {
@@ -46,7 +46,7 @@
   },
   "schema": 1,
   "source": {
-    "checked_at": "2027-01-02T06:11:22Z",
+    "checked_at": "2027-01-02T07:21:09Z",
     "depot_id": "2430931",
     "manifest_id": "594542011143989991",
     "server_pak_sha256": "85fd640d6cde4a7a8685eea04af67208b927716b9dd234155fcc773d382c482b",
