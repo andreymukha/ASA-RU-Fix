@@ -19,6 +19,8 @@ PRINTF = re.compile(
 TAGS = re.compile(r'(?<!<)<\s*(?:(/)?([A-Za-z][\w:.-]*)\b([^<>]*?)|(/))\s*>(?!>)')
 ATTRIBUTES = re.compile(r'([A-Za-z_:][\w:.-]*)\s*=')
 VOID_TAGS = frozenset({'br', 'img', 'hr', 'wbr', 'input'})
+# Proven ArgumentName assignment in the CTATIMER carousel widget bytecode.
+ARGUMENT_NAME_KEYS = {'GraphLiteral\t2231370651': 'timer'}
 
 
 def format_syntax(value: str) -> tuple[set[str], list[str]]:
@@ -170,6 +172,8 @@ def validate_corrections(corrections: dict[str, str], en: dict[str, str], ru: di
             continue
         if key not in en:
             continue
+        if key in ARGUMENT_NAME_KEYS and value != ARGUMENT_NAME_KEYS[key]:
+            issue('argument_name_translated', 'widget argument identifiers must remain invariant')
         source_tokens, proposed_tokens = placeholders(en[key]), placeholders(value)
         placeholder_count += bool(source_tokens or proposed_tokens)
         if source_tokens != proposed_tokens:

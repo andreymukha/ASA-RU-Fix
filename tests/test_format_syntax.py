@@ -7,6 +7,11 @@ from tests.test_localization_build import resource
 
 
 class FormatSyntaxTests(unittest.TestCase):
+    def test_timer_argument_name_remains_english(self):
+        key = 'GraphLiteral\t2231370651'
+        with self.assertRaises(CorrectionError):
+            validate_corrections({key: 'таймер'}, {key: 'timer'}, {key: 'таймер'})
+        validate_corrections({key: 'timer'}, {key: 'timer'}, {key: 'таймер'})
     def test_nested_modifiers_escaping_and_legal_repetition(self):
         source = '`{literal`} {N}|plural(one="{Name}",other="{Name} {N}")'
         target = '`{текст`} {N}|plural(one="{Name}",few="{Name} {Name}",other="{N}")'
